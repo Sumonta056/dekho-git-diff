@@ -3,6 +3,28 @@
   "version": "0.1.0",
   "description": "A local review page for the git changes in one repo. It can stage and unstage whole files.",
   "license": "MIT",
+  "author": "Sumonta Saha Mridul",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sumonta056/dekho-git-diff.git"
+  },
+  "homepage": "https://github.com/Sumonta056/dekho-git-diff#readme",
+  "bugs": {
+    "url": "https://github.com/Sumonta056/dekho-git-diff/issues"
+  },
+  "keywords": [
+    "git",
+    "diff",
+    "code-review",
+    "git-diff",
+    "diff-viewer",
+    "staging",
+    "cli",
+    "local-first",
+    "developer-tools",
+    "vue",
+    "typescript"
+  ],
   "type": "module",
   "bin": {
     "dekho-git-diff": "dist/server/cli.js"
