@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+package-lock.json
+docs/design.html
+src/web/public
+src/web/fonts
