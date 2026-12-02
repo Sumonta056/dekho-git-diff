@@ -1,6 +1,6 @@
 # dekho-git-diff
 
-A local, read-only review page for the git changes in one repo. "Dekho" is Bangla for "look".
+A local review page for the git changes in one repo. It can stage and unstage whole files. "Dekho" is Bangla for "look".
 
     npm install
     npm run build
