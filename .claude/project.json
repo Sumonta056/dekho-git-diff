@@ -9,7 +9,6 @@
     "**/*.d.ts",
     "src/web/composables/**",
     "src/web/main.ts",
-    "src/web/fixture.ts",
     "src/web/viewedKey.ts",
     "src/server/cli.ts",
     "src/server/git.ts",

@@ -116,7 +116,44 @@ const repo: RepoInfo = {
   branches: ['main', 'develop', 'feature/tracking'],
   defaultBase: 'main',
 };
-const changes: ChangesResponse = { staged: [pkg, logo], unstaged: [header, tracking, fmt, search, big, renamed] };
+const configStaged = file('nuxt.config.ts', 'M', 'ts', [
+  hunk(3, 3, 'export default defineNuxtConfig({', ["   modules: ['@app/ui'],", '+  devtools: { enabled: true },']),
+]);
+const configUnstaged = file('nuxt.config.ts', 'M', 'ts', [
+  hunk(4, 4, 'export default defineNuxtConfig({', ['   devtools: { enabled: true },', '+  ssr: false,']),
+]);
+
+let changes: ChangesResponse;
+
+export function resetFixture(): void {
+  changes = {
+    staged: [configStaged, pkg, logo],
+    unstaged: [configUnstaged, header, tracking, fmt, search, big, renamed],
+  };
+}
+resetFixture();
+
+function readPath(body: RequestInit['body']): string {
+  try {
+    return (JSON.parse(String(body)) as { path: string }).path;
+  } catch {
+    throw new Error('The body is not valid JSON.');
+  }
+}
+
+function move(action: 'stage' | 'unstage', body: RequestInit['body']): { ok: true } {
+  const path = readPath(body);
+  const from = action === 'stage' ? 'unstaged' : 'staged';
+  const to = action === 'stage' ? 'staged' : 'unstaged';
+  const f = changes[from].find((x) => x.path === path);
+  if (!f) throw new Error(`${path} is not in the ${from} changes.`);
+  changes = {
+    ...changes,
+    [from]: changes[from].filter((x) => x.path !== path),
+    [to]: [...changes[to].filter((x) => x.path !== path), f],
+  };
+  return { ok: true };
+}
 const compare: CompareResponse = {
   base: 'main',
   head: 'feature/tracking',
@@ -147,6 +184,8 @@ export function fixture(url: string, init?: RequestInit): unknown {
   const u = new URL(url, location.origin);
   if (u.pathname === '/api/repo') return repo;
   if (u.pathname === '/api/changes') return changes;
+  if (u.pathname === '/api/stage') return move('stage', init?.body);
+  if (u.pathname === '/api/unstage') return move('unstage', init?.body);
   if (u.pathname === '/api/compare') return u.searchParams.get('commit') ? { ...compare, files: [tracking] } : compare;
   if (u.pathname === '/api/file')
     return {
