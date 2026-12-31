@@ -43,6 +43,7 @@
     "dev:web": "vite",
     "start": "node dist/server/cli.js",
     "prepare": "husky",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
