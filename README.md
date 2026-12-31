@@ -1,6 +1,8 @@
 <div align="center">
 
-# 👀 dekho-git-diff
+<img src="src/web/public/icon-512.png" width="96" alt="dekho icon" />
+
+# dekho-git-diff
 
 **A fast, private, GitHub-style review page for your local git changes.**
 
@@ -34,6 +36,8 @@ _"Dekho" (দেখো) is Bangla for "look"._
 | 📄 **One file or All files** | Focus on one file, or read every change in one stream. Press `o` to switch.            |
 | 🌲 **Names or Tree**         | Show a flat list of file names, or a folder tree with folders that close.              |
 | ✅ **Viewed marks**          | Mark files as viewed. A mark clears by itself when the diff of that file changes.      |
+| 📦 **Large diffs**           | A file with more than 1,000 changed lines stays folded until you load it.              |
+| 🧭 **Collapsible sidebar**   | Hide the sidebar with `\` to give the code more space.                                 |
 | 🎨 **6 themes**              | Graphite (default), Ember dark, Ember light, Harbor, Paper, and System.                |
 | 🔤 **Readable code**         | Bundled JetBrains Mono, Shiki syntax colors, code size 10–20 px.                       |
 | ⌨️ **Keyboard first**        | Every action has a key. See the list below.                                            |
@@ -59,6 +63,8 @@ dekho-git-diff
 ```
 
 The page opens in your browser.
+
+dekho is not on npm yet. For now, install it from this repo.
 
 | Option       | What it does                                 |
 | ------------ | -------------------------------------------- |
