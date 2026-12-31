@@ -46,25 +46,20 @@ _"Dekho" (দেখো) is Bangla for "look"._
 
 ## Quick start
 
-You need Node 22.18 or later and git.
+You need Node 22.18 or later and git. In any git repo, run:
 
 ```bash
-git clone https://github.com/Sumonta056/dekho-git-diff.git
-cd dekho-git-diff
-npm install
-npm run build
-npm link
-```
-
-Then, in any git repo:
-
-```bash
-dekho-git-diff
+npx dekho-git-diff
 ```
 
 The page opens in your browser.
 
-dekho is not on npm yet. For now, install it from this repo.
+To keep the command on your machine, install it globally:
+
+```bash
+npm install -g dekho-git-diff
+dekho-git-diff
+```
 
 | Option       | What it does                                 |
 | ------------ | -------------------------------------------- |
@@ -112,11 +107,15 @@ The server reads the diff with git and parses it. It sends JSON to the page. Whe
 ## Development
 
 ```bash
+git clone https://github.com/Sumonta056/dekho-git-diff.git
+cd dekho-git-diff
 nvm use                 # Node 24 from .nvmrc
 npm install
 npm run dev:server      # API on port 4870
 npm run dev:web         # Vite page
 ```
+
+To run your local build as the `dekho-git-diff` command, use `npm run build`, then `npm link`.
 
 Open `http://localhost:5173/?fixture` to see the page with sample data and no server.
 
@@ -134,4 +133,4 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org). Husk
 
 ## License
 
-[MIT](LICENSE). The bundled JetBrains Mono font uses the [SIL Open Font License 1.1](src/web/public/licenses/JetBrainsMono-OFL.txt).
+[MIT](LICENSE). The bundled JetBrains Mono font uses the [SIL Open Font License 1.1](src/web/public/licenses/JetBrainsMono-OFL.txt). The page also bundles MIT libraries, listed in [THIRD-PARTY.txt](src/web/public/licenses/THIRD-PARTY.txt).
