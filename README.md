@@ -10,6 +10,7 @@ Run one command in any repo. Read every diff in a clean page. Stage files with o
 
 _"Dekho" (দেখো) is Bangla for "look"._
 
+[![npm version](https://img.shields.io/npm/v/dekho-git-diff?logo=npm)](https://www.npmjs.com/package/dekho-git-diff)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.18-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
